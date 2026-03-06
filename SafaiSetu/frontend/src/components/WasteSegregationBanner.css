@@ -1,0 +1,160 @@
+/* Waste Segregation Banner */
+.waste-banner {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+    border: 1px solid #86efac;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.waste-banner-header {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    gap: 0.75rem;
+    background: rgba(34, 197, 94, 0.1);
+}
+
+.banner-icon {
+    font-size: 1.25rem;
+}
+
+.banner-title {
+    flex: 1;
+    font-weight: 600;
+    color: #166534;
+    font-size: 0.95rem;
+}
+
+.expand-icon {
+    font-size: 0.75rem;
+    color: #166534;
+    transition: transform 0.3s ease;
+}
+
+.expand-icon.open {
+    transform: rotate(180deg);
+}
+
+.waste-banner-content {
+    padding: 1rem;
+}
+
+.waste-types-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.waste-type-item {
+    text-align: center;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    background: #ffffff;
+}
+
+.waste-type-item.dry {
+    border: 2px solid #22c55e;
+}
+
+.waste-type-item.wet {
+    border: 2px solid #3b82f6;
+}
+
+.waste-bin {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+}
+
+.green-bin {
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+}
+
+.blue-bin {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.bin-icon {
+    font-size: 1.5rem;
+}
+
+.waste-type-item h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+}
+
+.waste-type-item p {
+    font-size: 0.8rem;
+    color: #6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.bin-color {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+}
+
+.waste-type-item.dry .bin-color {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.waste-type-item.wet .bin-color {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.waste-caution {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: #fef3c7;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.caution-icon {
+    font-size: 1.25rem;
+}
+
+.waste-caution p {
+    font-size: 0.85rem;
+    color: #92400e;
+    margin: 0;
+}
+
+.acknowledge-btn {
+    width: 100%;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.acknowledge-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+@media (max-width: 480px) {
+    .waste-types-grid {
+        grid-template-columns: 1fr;
+    }
+}

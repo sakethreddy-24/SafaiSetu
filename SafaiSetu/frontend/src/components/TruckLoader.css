@@ -1,0 +1,292 @@
+/* ==================== TRUCK LOADER ==================== */
+.truck-loader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.truck-loader-overlay.fade-out {
+    animation: fadeOut 0.5s ease-out forwards;
+}
+
+.truck-loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Truck Scene - contains truck and road together */
+.truck-scene {
+    position: relative;
+    width: 300px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Road */
+.road {
+    width: 300px;
+    height: 12px;
+    background: #4a5568;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.road-line {
+    width: 30px;
+    height: 3px;
+    background: #fbbf24;
+    border-radius: 2px;
+    animation: roadMove 1s linear infinite;
+}
+
+.road-line:nth-child(2) {
+    animation-delay: -0.33s;
+}
+
+.road-line:nth-child(3) {
+    animation-delay: -0.66s;
+}
+
+/* Truck */
+.truck {
+    position: absolute;
+    bottom: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 60px;
+    animation: truckBounce 0.5s ease-in-out infinite;
+}
+
+.truck-body {
+    display: flex;
+    position: absolute;
+    bottom: 12px;
+    left: 0;
+    right: 0;
+}
+
+.truck-cabin {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #1565C0 0%, #1976D2 100%);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cabin-window {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    height: 14px;
+    background: linear-gradient(180deg, #90caf9 0%, #64b5f6 100%);
+    border-radius: 4px 4px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.truck-container {
+    flex: 1;
+    height: 40px;
+    background: linear-gradient(135deg, #2E7D32 0%, #43A047 100%);
+    border-radius: 4px 8px 8px 4px;
+    margin-left: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.recycle-symbol {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    animation: symbolPulse 2s ease-in-out infinite;
+}
+
+/* Wheels */
+.wheel {
+    position: absolute;
+    bottom: 0;
+    width: 18px;
+    height: 18px;
+    background: #2d3748;
+    border-radius: 50%;
+    border: 3px solid #4a5568;
+    animation: wheelRotate 0.5s linear infinite;
+}
+
+.wheel-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 6px;
+    height: 6px;
+    background: #a0aec0;
+    border-radius: 50%;
+}
+
+.wheel-front {
+    left: 8px;
+}
+
+.wheel-back {
+    right: 15px;
+}
+
+/* Loading Text */
+.loader-text {
+    font-size: 1rem;
+    color: #4a5568;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    animation: textPulse 2s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes roadMove {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-100px);
+    }
+}
+
+@keyframes truckBounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-2px);
+    }
+}
+
+@keyframes wheelRotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes symbolPulse {
+
+    0%,
+    100% {
+        opacity: 0.9;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes textPulse {
+
+    0%,
+    100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Accessibility - Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .truck,
+    .wheel,
+    .road-line,
+    .recycle-symbol,
+    .loader-text {
+        animation: none;
+    }
+
+    .truck-loader-overlay,
+    .truck-loader-overlay.fade-out {
+        animation: none;
+    }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .road {
+        width: 220px;
+    }
+
+    .truck {
+        width: 100px;
+        height: 50px;
+    }
+
+    .truck-cabin {
+        width: 30px;
+        height: 30px;
+    }
+
+    .truck-container {
+        height: 35px;
+    }
+
+    .recycle-symbol {
+        font-size: 1.2rem;
+    }
+
+    .wheel {
+        width: 14px;
+        height: 14px;
+    }
+
+    .loader-text {
+        font-size: 0.9rem;
+    }
+}
